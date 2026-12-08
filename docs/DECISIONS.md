@@ -79,3 +79,17 @@ output latency is calibrated once.
 user's side (the Bridge).
 **Consequences:** Harder at first, by design. A "Show question text" accessibility option exists, but
 attempts using it are excluded from your number.
+
+### ADR-012: Join the rekasa7000 house style, *front and back* (Accepted, 2026-12-08)
+**Context:** The founder wants one uniform design across their own products. The four written design
+systems (akosi, RevEarth, rezorb, the portfolio) already share one idea: a decorated surface and a plain
+working surface, ornament that carries a fact, one accent per view, honest numbers. rewire had its own
+palette (copper `#C2551F`, verdigris `#276E64`) and type (Instrument Sans, JetBrains Mono).
+**Decision:** The portfolio's *front and back* philosophy is the house master
+([rekasa7000/DESIGN-PHILOSOPHY.md](https://github.com/rekasa7000/rekasa7000/blob/main/DESIGN-PHILOSOPHY.md#the-house-style)).
+rewire uses the house palette and typefaces exactly (deep teal, cream, orange; Anton, Archivo, Courier
+Prime) and keeps its copper-wire story: copper is the house orange, verdigris is the house teal. rewire's
+own principles get tests in [DESIGN-PHILOSOPHY.md](DESIGN-PHILOSOPHY.md).
+**Consequences:** rewire reads as the same brand as the portfolio and rehearse. Fonts and tokens change
+before any UI is built (M0), so nothing is thrown away. Light-theme orange `#e8540f` is too weak for small
+text, so buttons use `#ff6a1f` in both themes. There is no red: errors and delete are ink.
