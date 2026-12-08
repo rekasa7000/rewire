@@ -17,8 +17,9 @@
 | whisper.cpp (`ggml-org/whisper.cpp`) | Speech-to-text engine (compiled in through `whisper-rs`) | MIT | Covered by cargo-about through `whisper-rs-sys`; check that the upstream notice is included |
 | OpenAI Whisper model weights (ggml conversions from `ggerganov/whisper.cpp` on Hugging Face) | Downloaded at runtime | MIT | Downloaded, not bundled. Credit "Whisper by OpenAI" in About. |
 | Silero VAD | Voice activity detection | MIT | Whether bundled or downloaded depends on the M1 choice |
-| Instrument Sans | UI font | SIL OFL 1.1 | Bundle `OFL.txt` |
-| JetBrains Mono | Number font | SIL OFL 1.1 | Bundle `OFL.txt` |
+| Anton | Display font | SIL OFL 1.1 | Bundle `OFL.txt` |
+| Archivo | UI and body font | SIL OFL 1.1 | Bundle `OFL.txt` |
+| Courier Prime | Labels, timer, and number font | SIL OFL 1.1 | Bundle `OFL.txt` |
 | Tauri and its plugins | App framework | MIT or Apache-2.0 | Covered by cargo-about / license-checker |
 | Microsoft Edge WebView2 Runtime | UI runtime | Microsoft terms | Installed by the WebView2 bootstrapper; not redistributed by us |
 | Windows speech voices | Question audio | Part of Windows | Used through the OS API; not redistributed |

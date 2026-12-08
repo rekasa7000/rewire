@@ -10,9 +10,12 @@ used (see [legal/README.md](legal/README.md#6-generated-assets)).
 
 ## Shared style prompt (prepend to every illustration prompt)
 
-> Minimal one-line drawing, a single continuous line with round caps, copper color #C2551F on a warm
-> off-white paper background #F7F4EE, flat, no shading, no gradients, no text, generous empty space,
-> calm and modern, vector style.
+> Minimal one-line drawing, a single continuous line with round caps, orange color #E8540F on a cream
+> paper background #F3EBDD, flat, no shading, no gradients, no text, generous empty space, calm and
+> modern, vector style.
+
+Colors are the rekasa7000 house palette ([BRAND.md](BRAND.md#5-color)). After generating, remap pixels to the
+exact house hexes, as rehearse does.
 
 ## 1. App icon and logo
 
@@ -25,14 +28,14 @@ used (see [legal/README.md](legal/README.md#6-generated-assets)).
 | A5 | `src-tauri/icons/*` | Generated from A4 | Windows taskbar, installer, Store tiles | Generated |
 
 **Prompt (A1 concept):**
-> Logo mark: a single continuous copper line that begins with one small loop on the left, then runs in a
+> Logo mark: a single continuous orange line that begins with one small loop on the left, then runs in a
 > perfectly straight horizontal line, and ends by curving up into a lowercase letter "r". Minimal, geometric,
 > round line caps, centered, plain background. No text.
 
 **Prompt (A4 concept):**
-> App icon, rounded square, deep ink background #16181D, a single thick copper line #C2551F forming a
-> lowercase "r" from one continuous stroke, slight warm glow, flat, centered, high contrast, readable at
-> small size, no text.
+> App icon, rounded square, deep teal background #013230, a single thick orange line #FF6A1F forming a
+> lowercase "r" from one continuous stroke, flat, no glow, centered, high contrast, readable at small size,
+> no text.
 
 Check A4 at 16, 24, 32, and 48 px before accepting it. At 16 px, use A2.
 
@@ -42,9 +45,9 @@ Windows tray icons are 16 × 16 and 32 × 32 (high DPI) inside one `.ico` each.
 
 | ID | File | State |
 |---|---|---|
-| T1 | `src-tauri/icons/tray/idle.ico` | Normal (ink in light taskbar; paper-white version for dark taskbar: `idle-dark.ico`) |
-| T2 | `src-tauri/icons/tray/due.ico` | Reminder due: idle + small copper dot top-right |
-| T3 | `src-tauri/icons/tray/live.ico` | Drill running: full copper mark |
+| T1 | `src-tauri/icons/tray/idle.ico` | Normal (deep teal in light taskbar; cream version for dark taskbar: `idle-dark.ico`) |
+| T2 | `src-tauri/icons/tray/due.ico` | Reminder due: idle + small orange dot top-right |
+| T3 | `src-tauri/icons/tray/live.ico` | Drill running: full orange mark |
 
 Draw these by hand from A2 (pixel-hinted). Do not generate them with AI.
 
@@ -61,7 +64,7 @@ The MVP uses the NSIS installer (`.exe`). MSI images are only needed if the MSI 
 | I5 | `src-tauri/installer/wix-dialog.bmp` | 493 × 312 BMP | `bundle.windows.wix.dialogImagePath` (optional) |
 
 **Prompt (I2 concept):**
-> Tall narrow vertical banner, paper background, a single copper line starts at the top with a small loop,
+> Tall narrow vertical banner, cream paper background #F3EBDD, a single orange line starts at the top with a small loop,
 > then falls straight down to the bottom, minimal, lots of empty space, no text.
 
 ## 4. In-app illustrations (SVG, about 240 × 180 display size)
@@ -103,10 +106,11 @@ If CC0 sounds are used instead, record the source URL and license in
 | M7 | Favicon (v1.0) | SVG + 32 px PNG | Website |
 
 **Prompt (M2 concept):**
-> Wide banner, warm paper background. On the left, a copper line loops once, then shoots straight to the
-> right across the image. Large empty space on the right for text. Minimal, flat, vector style.
-> (Add the text "rewire, Stop translating. Start answering." afterwards in Instrument Sans, not with the
-> image model.)
+> Wide banner, deep teal background #013230. On the left, an orange line #FF6A1F loops once, then shoots
+> straight to the right across the image. Large empty space on the right for text. Minimal, flat, vector
+> style.
+> (Add the text afterwards, not with the image model: the "rewire" wordmark in Courier Prime Bold and
+> "Stop translating. Start answering." in Anton, both in cream.)
 
 Screenshots (M3, M5) are captured from the real app with demo data (`REWIRE_DEMO_DATA=1`), never mocked.
 
@@ -114,8 +118,9 @@ Screenshots (M3, M5) are captured from the real app with demo data (`REWIRE_DEMO
 
 | File | Source | License |
 |---|---|---|
-| `src/assets/fonts/InstrumentSans-*.woff2` | Google Fonts / the official repo | SIL OFL 1.1 |
-| `src/assets/fonts/JetBrainsMono-Medium.woff2` | JetBrains | SIL OFL 1.1 |
+| `src/assets/fonts/Anton-Regular.woff2` | Google Fonts / the official repo | SIL OFL 1.1 |
+| `src/assets/fonts/Archivo-*.woff2` (400, 500, 600) | Google Fonts / the official repo | SIL OFL 1.1 |
+| `src/assets/fonts/CourierPrime-*.woff2` (400, 700) | Google Fonts / the official repo | SIL OFL 1.1 |
 
 Keep the OFL license text next to the fonts and list it in third-party notices.
 
