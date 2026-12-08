@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="240" height="180" fill="none" stroke="currentColor" color="#E8540F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M120 54C104 42 78 40 58 46V126C78 120 104 122 120 134"/>
+  <path d="M120 54C136 42 162 40 182 46V126C162 120 136 122 120 134"/>
+  <path d="M120 54V134"/>
+  <path d="M58 56H48V140H108Q120 150 132 140H192V56H182"/>
+</svg>
