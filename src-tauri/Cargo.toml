@@ -3,6 +3,8 @@ name = "rewire"
 version = "0.1.0"
 description = "Stop translating. Start answering."
 authors = ["rekasa7000"]
+license = "GPL-3.0-or-later"
+repository = "https://github.com/rekasa7000/rewire"
 edition = "2024"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
