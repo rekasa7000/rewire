@@ -38,3 +38,7 @@ coverage/
 # Private or generated planning output (see docs/MVP.md, docs/AI-BEHAVIOR.md)
 dogfood/
 evals/reports/
+
+# Raw generated image concepts, deleted once the final exists (see docs/ASSETS.md)
+assets/brand/concepts/*
+!assets/brand/concepts/.gitkeep
