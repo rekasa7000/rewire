@@ -1,52 +1,36 @@
-# 🌌 Syspace
+# rewire
 
-> A matcha-green and galaxy-themed local system & developer metrics dashboard built with Rust + GTK.
+**Stop translating. Start answering.**
 
-Syspace is a floating desktop widget for Fedora GNOME (and other Linux distros) that shows live system stats and development environment metrics — all wrapped in a calming matcha aesthetic with a cosmic UI twist.
+A desktop trainer for people who write English fluently but freeze when speaking it live. rewire cuts the
+lag of hearing English, translating to Filipino, thinking, and translating back, so answers go straight from
+thought to English.
 
----
+It trains **latency**, not knowledge: the core metric is how many seconds pass between hearing a question and
+starting to answer.
 
-## ✨ Features
+See [docs/PRODUCT.md](docs/PRODUCT.md) for the problem, capabilities, and business model.
 
-- 🚀 Real-time CPU and memory usage (via `sysinfo`)
-- 🌿 Minimal floating GTK window with matcha-green space-inspired theme
-- 🛰️ Modular design for:
-  - Git repository status (branches, commits, stashes)
-  - Docker container status
-  - Custom script output metrics
-- 🌌 Themed with CSS: dark UI, glowing accents, and monospaced fonts
+## Stack
 
----
+- [Tauri v2](https://tauri.app) desktop shell (Rust backend)
+- React 19 + TypeScript + Vite frontend
+- Planned: on-device speech-to-text via whisper.cpp (`whisper-rs`), bring-your-own AI key
 
-## 🧪 MVP Goals
+## Prerequisites (Windows)
 
-- [x] Floating GTK window with dark matcha theme
-- [x] Display CPU & memory usage live
-- [ ] Add Git repository widget (via `git2`)
-- [ ] Add Docker container status (via `bollard`)
-- [ ] Add support for user-defined scripts (metrics, logs, etc.)
+1. Rust: install via [rustup](https://rustup.rs) (`rustup-init.exe`)
+2. Microsoft C++ Build Tools ("Desktop development with C++" workload)
+3. WebView2 (preinstalled on Windows 11)
+4. [Bun](https://bun.sh)
 
----
+Full list: <https://tauri.app/start/prerequisites/>
 
-## 🧰 Built With
-
-- [Rust](https://www.rust-lang.org/)
-- [`gtk4`](https://gtk-rs.org/) – GUI library
-- [`sysinfo`](https://docs.rs/sysinfo) – system metrics
-- [`git2`](https://docs.rs/git2) – Git info
-- [`bollard`](https://docs.rs/bollard) – Docker API (coming soon)
-
----
-
-## 🐧 System Requirements
-
-- **Fedora Linux** or any Linux distro with GTK 4 support
-- Rust 1.75+
-- GTK 4 dev libraries (`gtk4-devel` on Fedora)
-
-### 🛠 Install GTK Dev Dependencies
+## Develop
 
 ```bash
-# For Fedora
-sudo dnf install gtk4-devel
+bun install
+bun run tauri dev     # desktop app with hot reload
+bun run build         # frontend only (no Rust needed)
+bun run tauri build   # installer
 ```
