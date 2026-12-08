@@ -19,6 +19,8 @@ the same change.
    ([BRAND.md](docs/BRAND.md#4-voice-and-copy)).
 9. **No new network host, permission, stored field, or dependency license** without updating ARCHITECTURE,
    DATA-MODEL, PRIVACY, or THIRD-PARTY.
+10. **House style only:** no new hue, no fourth typeface, and orange marks one thing per view. Focus rings,
+    links, and errors are ink ([DESIGN-PHILOSOPHY.md](docs/DESIGN-PHILOSOPHY.md)).
 
 ## Workflow
 

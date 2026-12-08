@@ -1,47 +1,19 @@
-# rewire: design philosophy
+# rewire: design
 
-rewire is a **desktop app**, not a website in a window. These rules come from that fact and from the job:
-training your ears and your mouth, not your eyes.
+rewire is a **desktop app**, not a website in a window. This document is the *what*: layout, drill states,
+components, accessibility. The *why* lives in [DESIGN-PHILOSOPHY.md](DESIGN-PHILOSOPHY.md).
 
 ## 1. Principles
 
-### 1. Ears first, eyes second
-During a drill the screen is nearly empty. The question is **heard, never read**, until you answer. Visuals
-only tell you the state: listen, your turn, recording, done. If you could do the drill with your eyes
-closed, the design is right.
+rewire follows the rekasa7000 house style, *front and back*, plus nine principles of its own, each with a
+test: ears first, one thing at a time, the keyboard is the controller, lives in the tray, offline and
+private, calm not a game, plain English, feedback after, behave like a native app. See
+[DESIGN-PHILOSOPHY.md](DESIGN-PHILOSOPHY.md#principles). In short:
 
-### 2. One thing at a time
-Each drill state shows one main element: a pulse, a timer, or a result. No sidebars, no notifications, no
-nav rail during a drill. After the answer, show one strength and one fix, not a dashboard.
-
-### 3. The keyboard is the controller
-Every drill action has a single-key shortcut, shown on its button (`[R] Say again`). You can do a whole
-session without the mouse. Focus never gets lost. `Esc` always means "pause, I need a moment".
-
-### 4. Lives in the tray, starts in a second
-rewire should be faster to start than opening a browser tab: a global hotkey, a tray menu, and a reminder.
-Starting a drill takes **one action**. Questions are prepared before you press start.
-
-### 5. Offline and private by design
-No spinners waiting for the internet in the core loop. Your voice is processed on your computer. When AI is
-used, the UI says so in plain words.
-
-### 6. Calm, not a game
-No streaks, hearts, XP, mascots, confetti, or leaderboards. Anxiety is part of the problem, so the app must
-not add more. Progress is **one honest number** and a quiet chart.
-
-### 7. The app speaks plain English
-All UI copy follows the B1 rules in [BRAND.md](BRAND.md#4-voice-and-copy). Every number and chart has a
-visible plain-language label, not tooltip-only.
-
-### 8. Feedback after, never during
-Nothing on screen changes in a way that pulls attention while you are thinking or speaking (except the
-waveform, which proves the mic hears you). Tips come only after the answer.
-
-### 9. Behave like a native app
-Remember window size and position. Follow the system light or dark theme. Handle high DPI and multiple
-monitors. Allow only one instance. Closing goes to the tray (setting). Context menus are native where
-possible. Text is selectable only where it is useful (transcripts, phrases).
+- **Orange is your voice, once per view.** Teal (sage in dark theme) is the app talking or listening. Focus
+  rings, links, and errors are ink.
+- **A drill is all back:** no illustration, grain, tilt, or shadow. Ornament lives only on front screens
+  (onboarding welcome, Home's "your number", baseline result, session summary, empty states).
 
 ## 2. Window and layout
 
@@ -63,34 +35,42 @@ title bar is a later design decision.
 | State | Main element | Color | Motion |
 |---|---|---|---|
 | Preparing | Small "Get ready" text | ink-muted | Fade in |
-| Speaking | A ring that pulses gently with the audio level, plus "Listen." | verdigris | Pulse follows the voice, max 1.05 scale |
-| Your turn | Big timer (72 px mono) counting up from 0.0, plus "Your turn." | copper | None (no pulsing timer, to keep stress low) |
-| Answering | Timer frozen at the start time, plus a live waveform | copper | Waveform only |
+| Speaking | A ring that pulses gently with the audio level, plus "Listen." | listen (verdigris) | Pulse follows the voice, max 1.05 scale |
+| Your turn | Big timer (72 px Courier Prime Bold) counting up from 0.0, plus "Your turn." | accent (copper): the one orange thing | None (no pulsing timer, to keep stress low) |
+| Answering | Timer frozen at the start time, plus a live waveform | Timer turns ink; waveform is accent, the one orange thing | Waveform only |
 | Processing | Start time stays; skeleton lines for the transcript | ink-muted | Shimmer at most 1 s, then static |
-| Review | Metric row, transcript, strength and fix | ink + verdigris for good deltas | Content fades in |
+| Review | Metric row, transcript, strength and fix | ink + signal for good deltas (large figures only, always with a word such as "faster") | Content fades in |
 | Stuck | "Take your time." plus 3 options | ink | None |
 
 With `prefers-reduced-motion`, all pulses become static color changes.
 
 ## 4. Components (from shadcn/ui, restyled with brand tokens)
 
-Button (primary copper, secondary outline, ghost), Kbd (shortcut hint), Card, Tabs, Input, Textarea,
-Select, Slider (speech rate), Switch, Dialog (delete confirm), Toast (sonner), Progress (download), Tooltip
-(extra only, never the only label), Badge (phrase source), Table (bank).
+Button (primary: `#ff6a1f` fill with deep-teal text in both themes; secondary: ink outline; ghost;
+destructive: ink outline with an explicit label such as "Delete forever", never red), Kbd (shortcut hint),
+Card (only for an object you act on, such as a phrase; never a card inside a card), Tabs, Input (deep-teal
+1.5 px outline, so it passes 3:1), Textarea, Select, Slider (speech rate), Switch, Dialog (delete confirm),
+Toast (sonner), Progress (download), Tooltip (extra only, never the only label), Badge (phrase source),
+Table (bank).
 
 Custom components:
-- `BigTimer`: tabular mono digits, freezes on onset.
+- `BigTimer`: Courier Prime Bold (monospaced, so digits never jitter). Orange while counting; freezes on
+  onset and turns ink.
 - `ListenPulse`: driven by the `audio://level` event of the question playback.
 - `Waveform`: canvas, 30 fps, last 3 s of the mic level.
-- `MetricTile`: number, unit, plain label, and direction ("lower is better").
-- `TranscriptView`: highlights fillers (copper underline) and Filipino slips (verdigris underline), with a
-  legend under it.
+- `MetricTile`: always the same fields in the same order: number, unit, plain label, and direction ("lower
+  is better"). Figures in Courier Prime; the label in Archivo.
+- `TranscriptView`: highlights fillers (dashed ink underline) and Filipino slips (solid listen-color
+  underline), with a legend under it.
 - `ShortcutBar`: the keys available in the current state.
 
 ## 5. Accessibility
 
-- Contrast at least 4.5:1 for text and 3:1 for large numbers and UI parts, in both themes.
-- All actions reachable by keyboard, with a visible focus ring (2 px copper, offset 2 px).
+- Contrast at least 4.5:1 for text and 3:1 for large numbers and UI parts, in both themes. Checked pairs are
+  in [BRAND.md](BRAND.md#5-color). Orange `#e8540f` on cream is only 3.11:1, so in light theme orange is
+  used only for large marks (the 72 px timer, the waveform), never for small text.
+- All actions reachable by keyboard, with a visible focus ring (2 px ink, offset 2 px; ink so it never
+  spends the orange).
 - Screen reader: state changes are announced through an ARIA live region ("Your turn", "Start time 1.2
   seconds").
 - Color is never the only signal. States also change their text label, and fillers have a legend.
@@ -113,4 +93,11 @@ Custom components:
 ## 7. Motion
 
 Duration 120-200 ms, ease-out. Motion explains a state change; it is never decoration. No bouncing, no
-parallax.
+parallax. rewire has no ambient motion: the only things that move on their own are the listening pulse and
+the waveform, and both follow real audio.
+
+## 8. Surfaces
+
+Depth follows the house rule "layer like paper": flat ink fields and a hard offset shadow (2-4 px, deep
+teal in light theme, `#001513` in dark), never blur, glass, or gradients behind text. The shadow, static
+paper grain, and a slight tilt are for front screens only. Inside a drill there are none.

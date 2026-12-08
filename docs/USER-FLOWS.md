@@ -119,8 +119,8 @@ No question text. A calm pulse in **listen color** (verdigris).
 └──────────────────────────────────────────────────────────────┘
 ```
 
-The timer counts up in **copper** until voice is detected, then freezes as your start time. The waveform
-shows that the mic is hearing you. The timer stays visible but does not pulse, to avoid stress.
+The timer counts up in **copper** (the house orange) until voice is detected, then freezes as your start
+time and turns to ink. From then on the waveform is the one orange thing, showing that the mic is hearing you. The timer stays visible but does not pulse, to avoid stress.
 
 ### 4.3 Review (after each answer)
 

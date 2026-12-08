@@ -11,7 +11,7 @@ fix one of them in the same pull request.
 | 2 | [MVP.md](MVP.md) | Exact MVP scope, acceptance criteria, milestones, dogfood plan |
 | 3 | [USER-FLOWS.md](USER-FLOWS.md) | Every screen and flow, with wireframes |
 | 4 | [BRAND.md](BRAND.md) | Name, promise, voice, colors, type, logo |
-| 5 | [DESIGN.md](DESIGN.md) | Desktop design philosophy, layout, components, states, accessibility |
+| 5 | [DESIGN-PHILOSOPHY.md](DESIGN-PHILOSOPHY.md) and [DESIGN.md](DESIGN.md) | Why it looks this way (the rekasa7000 house style, *front and back*), then layout, components, states, accessibility |
 | 6 | [ASSETS.md](ASSETS.md) | Every image and sound the app needs, with sizes and generation prompts |
 | 7 | [ARCHITECTURE.md](ARCHITECTURE.md) | Tauri app structure, audio and timing engine, IPC, security |
 | 8 | [DATA-MODEL.md](DATA-MODEL.md) | Local SQLite schema, files on disk, export and delete |
