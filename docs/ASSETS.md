@@ -59,7 +59,7 @@ Until it passes, make **placeholders only**; the final mark is M6 work.
 | A2 | `assets/brand/src/mark-small.svg` | SVG | Small sizes (no loop), tray icons, favicon | Placeholder drawn |
 | A3 | `assets/brand/src/lockup-light.svg`, `lockup-dark.svg` | SVG | Mark tile + "rewire" in Courier Prime Bold | Placeholder drawn. The text is live; convert it to outlines once Courier Prime is bundled |
 | A4 | `assets/brand/src/app-icon.svg` → `app-icon.png` | SVG master; 1024 × 1024 PNG, transparent corners | Source for `bun tauri icon app-icon.png`, which creates every file in `src-tauri/icons/` (ICO, ICNS, Square*Logo, StoreLogo) | Placeholder drawn and exported |
-| A5 | `src-tauri/icons/*` | Generated from A4 | Windows taskbar, installer, Store tiles | Still the Tauri default; run `bun tauri icon app-icon.png` |
+| A5 | `src-tauri/icons/*` | Generated from A4 | Windows taskbar, installer, Store tiles | Generated from the A4 placeholder |
 
 **A1: master mark** (ask for 1024 × 1024)
 ```text
