@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" width="360" height="120" role="img" aria-label="rewire">
+  <rect width="120" height="120" rx="24" fill="#06403D"/>
+  <g transform="translate(9.5 40) scale(0.5)" fill="none" stroke="#FF6A1F" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 60H16C32 60 42 52 42 40C42 30 36 24 30 24C24 24 18 30 18 40C18 52 28 60 44 60H150C160 60 166 54 166 46V22M166 34C168 25 175 20 184 20C188 20 191 21 193 23"/>
+  </g>
+  <text x="144" y="78" font-family="'Courier Prime', 'Courier New', monospace" font-weight="700" font-size="56" fill="#F3EBDD">rewire</text>
+</svg>
