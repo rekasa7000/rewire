@@ -27,3 +27,14 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Local AI assistant config
+.claude/
+
+# Test coverage output
+coverage/
+*.lcov
+
+# Private or generated planning output (see docs/MVP.md, docs/AI-BEHAVIOR.md)
+dogfood/
+evals/reports/
