@@ -124,9 +124,9 @@ The MVP uses the NSIS installer (`.exe`). MSI images are only needed if the MSI 
 
 | ID | File | Size / format | Config key | Status |
 |---|---|---|---|---|
-| I1 | `src-tauri/installer/nsis-header.bmp` | 150 × 57 BMP (24-bit) | `bundle.windows.nsis.headerImage` | Done (not yet wired in `tauri.conf.json`) |
-| I2 | `src-tauri/installer/nsis-sidebar.bmp` | 164 × 314 BMP (24-bit) | `bundle.windows.nsis.sidebarImage` | Done (not yet wired in `tauri.conf.json`) |
-| I3 | `src-tauri/icons/icon.ico` | from A4 | `bundle.windows.nsis.installerIcon` | Waits on A5 |
+| I1 | `src-tauri/installer/nsis-header.bmp` | 150 × 57 BMP (24-bit) | `bundle.windows.nsis.headerImage` | Done, wired in `tauri.conf.json` |
+| I2 | `src-tauri/installer/nsis-sidebar.bmp` | 164 × 314 BMP (24-bit) | `bundle.windows.nsis.sidebarImage` | Done, wired in `tauri.conf.json` |
+| I3 | `src-tauri/icons/icon.ico` | from A4 | `bundle.windows.nsis.installerIcon` | Done, wired in `tauri.conf.json` |
 | I4 | `src-tauri/installer/wix-banner.bmp` | 493 × 58 BMP | `bundle.windows.wix.bannerPath` (optional) | Not needed yet |
 | I5 | `src-tauri/installer/wix-dialog.bmp` | 493 × 312 BMP | `bundle.windows.wix.dialogImagePath` (optional) | Not needed yet |
 
