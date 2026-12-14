@@ -1,0 +1,11 @@
+[package]
+name = "rewire-tts"
+description = "Text-to-speech rendered to a buffer, for exact playback timing in rewire."
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]

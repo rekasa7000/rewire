@@ -2749,6 +2749,30 @@ dependencies = [
 ]
 
 [[package]]
+name = "rewire-ai"
+version = "0.1.0"
+
+[[package]]
+name = "rewire-audio"
+version = "0.1.0"
+
+[[package]]
+name = "rewire-core"
+version = "0.1.0"
+
+[[package]]
+name = "rewire-store"
+version = "0.1.0"
+
+[[package]]
+name = "rewire-stt"
+version = "0.1.0"
+
+[[package]]
+name = "rewire-tts"
+version = "0.1.0"
+
+[[package]]
 name = "rustc-hash"
 version = "2.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"

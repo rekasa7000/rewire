@@ -1,0 +1,11 @@
+[package]
+name = "rewire-ai"
+description = "AI feedback, rewording, and Bridge calls for rewire, with a mock for tests."
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]

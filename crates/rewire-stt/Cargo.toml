@@ -1,0 +1,11 @@
+[package]
+name = "rewire-stt"
+description = "On-device speech-to-text and the speech model manager for rewire."
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]

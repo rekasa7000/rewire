@@ -114,7 +114,7 @@ Sizes: S = 1-2 days, M = 3-5 days, L = 1-2 weeks of part-time work. Each milesto
 pre-release.
 
 ### M0 Foundations (M)
-- [ ] Cargo workspace with crates `rewire-core`, `rewire-audio`, `rewire-stt`, `rewire-tts`, `rewire-ai`,
+- [x] Cargo workspace with crates `rewire-core`, `rewire-audio`, `rewire-stt`, `rewire-tts`, `rewire-ai`,
       `rewire-store` ([ARCHITECTURE.md](ARCHITECTURE.md#3-repository-layout)).
 - [ ] Frontend: Tailwind v4, shadcn/ui (Base UI), routing, design tokens from [BRAND.md](BRAND.md), fonts
       bundled locally.

@@ -1,0 +1,11 @@
+[package]
+name = "rewire-core"
+description = "Pure logic for rewire: session machine, metrics, fillers, scheduling. No IO."
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]

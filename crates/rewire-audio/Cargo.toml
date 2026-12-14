@@ -1,0 +1,11 @@
+[package]
+name = "rewire-audio"
+description = "Microphone capture, playback, and voice activity detection for rewire."
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
