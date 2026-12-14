@@ -208,7 +208,7 @@ Events (Rust → frontend): `session://state`, `session://metrics`, `session://f
 | Area | Rule |
 |---|---|
 | CSP | `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: asset:; connect-src ipc: http://ipc.localhost; font-src 'self'`. The webview has **no** internet access. |
-| Capabilities | Only the plugins and commands listed above. No shell, no fs plugin, no http plugin in the webview. |
+| Capabilities | The webview gets only `core:event:allow-listen` and `core:event:allow-unlisten`, plus the app commands in section 8. Plugins (including `opener`) are called from Rust, never from the webview. No shell, no fs plugin, no http plugin in the webview. The CSP is checked on a built app: in `tauri dev` the window loads the Vite server directly and the CSP is not applied. |
 | Network allowlist (Rust) | `api.anthropic.com`, `huggingface.co` (and its CDN redirect host for LFS files). Nothing else. |
 | Secrets | Only in Credential Manager. Redacted from logs (`tracing` with a redaction layer). |
 | Downloads | SHA-256 pinned. Never execute downloaded files. |

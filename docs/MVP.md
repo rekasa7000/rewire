@@ -120,7 +120,7 @@ pre-release.
       bundled locally.
 - [ ] Test runners: `cargo test`, Vitest + Testing Library, WebdriverIO + `tauri-driver` with one smoke test.
 - [ ] CI workflows `ci.yml`, `e2e.yml`, `security.yml`, Dependabot ([CI-CD.md](CI-CD.md)).
-- [ ] Strict CSP and minimal Tauri capabilities. The CSP is currently `null` in the scaffold; fix it here.
+- [x] Strict CSP and minimal Tauri capabilities.
 - [ ] `ts-rs` type generation and a CI check that the generated types are up to date.
 - [ ] Placeholder app icon generated from the brand mark.
 
