@@ -26,3 +26,7 @@ tauri = { version = "2", features = [] }
 tauri-plugin-opener = "2"
 serde.workspace = true
 serde_json.workspace = true
+
+[features]
+# Test-only commands and fakes for e2e (docs/TESTING.md#2-test-mode). Never enabled in release builds.
+test-mode = []
