@@ -122,7 +122,7 @@ pre-release.
 - [ ] CI workflows `ci.yml`, `e2e.yml`, `security.yml`, Dependabot ([CI-CD.md](CI-CD.md)).
 - [x] Strict CSP and minimal Tauri capabilities.
 - [ ] `ts-rs` type generation and a CI check that the generated types are up to date.
-- [ ] Placeholder app icon generated from the brand mark.
+- [x] Placeholder app icon generated from the brand mark.
 
 ### M1 Timing engine (L), the riskiest part, so it comes first
 - [ ] Mic capture (`cpal`), 16 kHz mono resampling, ring buffer, level meter event.
