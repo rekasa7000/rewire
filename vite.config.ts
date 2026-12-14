@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import process from "node:process";
@@ -26,6 +27,20 @@ export default defineConfig(() => ({
     watch: {
       // 3. tell Vite to ignore watching the Rust side: `src-tauri`, `crates`, and the Cargo `target` dir
       ignored: ["**/src-tauri/**", "**/crates/**", "**/target/**"],
+    },
+  },
+
+  // Vitest: component tests in jsdom, never the real IPC (docs/TESTING.md)
+  test: {
+    environment: "jsdom",
+    include: ["src/**/*.test.{ts,tsx}"],
+    setupFiles: ["src/test/setup.ts"],
+    restoreMocks: true,
+    coverage: {
+      provider: "v8" as const,
+      include: ["src/**/*.{ts,tsx}"],
+      exclude: ["src/**/*.test.{ts,tsx}", "src/test/**", "src/bindings/**", "src/main.tsx", "src/vite-env.d.ts"],
+      reportsDirectory: "coverage/frontend",
     },
   },
 }));
