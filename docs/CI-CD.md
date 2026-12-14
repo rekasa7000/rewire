@@ -110,3 +110,20 @@ the GitHub secret, and never commit it.
 
 `bun run check` runs the same fast checks as CI: lint, type check, `cargo fmt --check`, `cargo clippy`, unit
 tests. It is optionally wired as a `lefthook` pre-push hook.
+
+| Script | Runs |
+|---|---|
+| `bun run lint` | ESLint (`eslint.config.js`) |
+| `bun run typecheck` | `tsc --noEmit` for the app, the Vite config, and `tests/e2e` |
+| `bun run test` | Vitest once (`bun run test:watch` to keep it running, `--coverage` for a report in `coverage/frontend`) |
+| `bun run check:rust` | `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -D warnings`, `cargo test --workspace` |
+| `bun run check` | All of the above |
+| `bun run e2e:build` | `tauri build --debug --no-bundle --features test-mode` |
+| `bun run e2e` | WebdriverIO against `target/debug/rewire.exe` |
+
+End-to-end tests locally (Windows), once per machine and again after a WebView2 update:
+
+1. `cargo install tauri-driver --locked`
+2. `pwsh scripts/ci/install-msedgedriver.ps1`: puts the driver that matches the installed WebView2 in
+   `target/e2e/`. Override with `MSEDGEDRIVER_PATH`; override `tauri-driver` with `TAURI_DRIVER_PATH`.
+3. `bun run e2e:build`, then `bun run e2e`.

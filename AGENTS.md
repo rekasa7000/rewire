@@ -38,5 +38,6 @@ bun run tauri dev        # run the app
 bun run check            # lint + typecheck + fmt + clippy + unit tests
 cargo test --workspace   # Rust tests
 bun run test             # frontend tests
-bun run e2e              # end-to-end (needs a debug build with the test-mode feature)
+bun run e2e:build        # debug build with the test-mode feature, for e2e
+bun run e2e              # end-to-end (setup: docs/CI-CD.md#7-local-checks-before-pushing)
 ```

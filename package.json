@@ -8,7 +8,15 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tests/e2e/tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check:rust": "cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace",
+    "check": "bun run lint && bun run typecheck && bun run test && bun run check:rust",
+    "e2e:build": "tauri build --debug --no-bundle --features test-mode",
+    "e2e": "wdio run tests/e2e/wdio.conf.ts"
   },
   "dependencies": {
     "react": "^19.1.0",
