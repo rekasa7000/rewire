@@ -1,0 +1,3 @@
+# ts-rs writes generated bindings with LF. Check them out with LF too, so regenerating them on Windows
+# (core.autocrlf=true) does not show as a change (docs/CI-CD.md, check:bindings).
+src/bindings/** text eol=lf
