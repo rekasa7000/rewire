@@ -10,7 +10,7 @@ a microphone, a speaker, or an AI key.
 | Unit (Rust) | `cargo test`, `insta` (snapshots), `proptest` (properties) | `crates/*/src` | Every push (Windows, Linux) | Session state machine, metrics, filler rules, SRS scheduling, prompt building, schema parsing, migrations |
 | Integration (Rust) | `cargo test --test '*'` | `crates/*/tests` | Every push (Windows, Linux) | Fixture WAV → VAD → start time; fixture WAV → Whisper (tiny) → words; SQLite export and delete; model download with a local HTTP server |
 | Frontend unit/component | Vitest + Testing Library + `@tauri-apps/api/mocks` (`mockIPC`) | `src/**/*.test.tsx` | Every push | Components render each state, keyboard shortcuts, copy labels present, a11y checks (`vitest-axe`) |
-| Contract | `ts-rs` export + `git diff --exit-code src/bindings` | CI step | Every push | Rust and TS types stay in sync |
+| Contract | `ts-rs` export + `bun run check:bindings` (no change in `src/bindings`, new files included) | CI step | Every push | Rust and TS types stay in sync |
 | End-to-end | WebdriverIO + `tauri-driver` + `msedgedriver` | `tests/e2e/` | Every PR (Windows) | The real app in test mode: onboarding, full drill, Bridge, bank review, export, delete |
 | Benchmark | `criterion` | `crates/rewire-stt/benches` | Manually + weekly job (report only) | Transcription speed per model |
 | Prompt evals | `rewire-ai` eval binary | `evals/` | **Manually only** (costs money) | AI output quality ([AI-BEHAVIOR.md](AI-BEHAVIOR.md#7-evals)) |

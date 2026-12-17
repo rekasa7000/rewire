@@ -121,7 +121,7 @@ pre-release.
 - [x] Test runners: `cargo test`, Vitest + Testing Library, WebdriverIO + `tauri-driver` with one smoke test.
 - [ ] CI workflows `ci.yml`, `e2e.yml`, `security.yml`, Dependabot ([CI-CD.md](CI-CD.md)).
 - [x] Strict CSP and minimal Tauri capabilities.
-- [ ] `ts-rs` type generation and a CI check that the generated types are up to date.
+- [x] `ts-rs` type generation and a CI check that the generated types are up to date.
 - [x] Placeholder app icon generated from the brand mark.
 
 ### M1 Timing engine (L), the riskiest part, so it comes first

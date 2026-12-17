@@ -30,7 +30,7 @@ The workflow files are created in M0. This doc is their spec. If a workflow chan
 | `frontend` (ubuntu) | `oven-sh/setup-bun` → `bun install --frozen-lockfile` → `bun run lint` (ESLint) → `bun run typecheck` (`tsc --noEmit`) → `bun run test --coverage` |
 | `rust-lint` (ubuntu) | `dtolnay/rust-toolchain@stable` with rustfmt and clippy → `cargo fmt --all --check` → `cargo clippy --workspace --all-targets -- -D warnings` |
 | `rust-test` (matrix: windows-latest, ubuntu-22.04) | Linux system deps for Tauri (`libwebkit2gtk-4.1-dev`, `libappindicator3-dev`, `librsvg2-dev`, `patchelf`, `libasound2-dev`) → `Swatinem/rust-cache` → restore the Whisper tiny model cache → `cargo llvm-cov --workspace --lcov` (Windows-only crates are skipped on Linux with `cfg`) → check coverage minimums → upload lcov |
-| `bindings` (ubuntu) | `cargo test -p rewire-app export_bindings` → `git diff --exit-code src/bindings` |
+| `bindings` (ubuntu) | `bun run check:bindings`: regenerates the ts-rs types (`cargo test --workspace export_bindings`) and fails if anything in `src/bindings` changed, new files included |
 
 Whisper (`whisper-rs`) needs CMake and Clang. Both are preinstalled on GitHub's Windows and Ubuntu runners;
 the workflow prints their versions for debugging.
@@ -118,6 +118,8 @@ tests. It is optionally wired as a `lefthook` pre-push hook.
 | `bun run test` | Vitest once (`bun run test:watch` to keep it running, `--coverage` for a report in `coverage/frontend`) |
 | `bun run check:rust` | `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -D warnings`, `cargo test --workspace` |
 | `bun run check` | All of the above |
+| `bun run bindings` | Regenerate the ts-rs types in `src/bindings` (any `cargo test` also does this) |
+| `bun run check:bindings` | Fail if `src/bindings` is out of date; run it on a clean tree, as CI does |
 | `bun run e2e:build` | `tauri build --debug --no-bundle --features test-mode` |
 | `bun run e2e` | WebdriverIO against `target/debug/rewire.exe` |
 

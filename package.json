@@ -15,6 +15,8 @@
     "test:watch": "vitest",
     "check:rust": "cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace",
     "check": "bun run lint && bun run typecheck && bun run test && bun run check:rust",
+    "bindings": "cargo test --workspace --quiet export_bindings",
+    "check:bindings": "bun scripts/check-bindings.ts",
     "e2e:build": "tauri build --debug --no-bundle --features test-mode",
     "e2e": "wdio run tests/e2e/wdio.conf.ts"
   },
