@@ -1,13 +1,10 @@
-import "./App.css";
+import { RouterProvider } from "@tanstack/react-router";
+import { createAppRouter } from "@/app/router";
 
-// Placeholder shell until the M0 frontend base (routing, tokens, fonts) lands.
+const router = createAppRouter();
+
 function App() {
-  return (
-    <main className="container">
-      <h1>rewire</h1>
-      <p>Stop translating. Start answering.</p>
-    </main>
-  );
+  return <RouterProvider router={router} />;
 }
 
 export default App;

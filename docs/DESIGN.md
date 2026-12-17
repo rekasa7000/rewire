@@ -23,9 +23,10 @@ private, calm not a game, plain English, feedback after, behave like a native ap
 | Drill (inside main) | Full content area, nav rail hidden | Center column max 640 px wide |
 | Onboarding | Same window, wizard layout | No nav rail |
 
-**Layout:** a 64 px icon nav rail on the left (Home, Practice, Bank, Progress, Settings, with labels on hover
-**and** a text label under each icon), then a content area with a centered column (max 960 px). Spacing is a
-4 px scale (4, 8, 12, 16, 24, 32, 48, 64).
+**Layout:** a 64 px icon nav rail on the left (Home, Practice, Bank, Progress, Settings, each with a text
+label under its icon that is always visible, so no hover tooltip is needed; the current page has a paper
+background and a semibold label), then a content area with a centered column (max 960 px). Spacing is a 4 px
+scale (4, 8, 12, 16, 24, 32, 48, 64).
 
 **Title bar:** use the native Windows title bar in the MVP (better accessibility and snap layouts). A custom
 title bar is a later design decision.

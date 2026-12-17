@@ -116,7 +116,7 @@ pre-release.
 ### M0 Foundations (M)
 - [x] Cargo workspace with crates `rewire-core`, `rewire-audio`, `rewire-stt`, `rewire-tts`, `rewire-ai`,
       `rewire-store` ([ARCHITECTURE.md](ARCHITECTURE.md#3-repository-layout)).
-- [ ] Frontend: Tailwind v4, shadcn/ui (Base UI), routing, design tokens from [BRAND.md](BRAND.md), fonts
+- [x] Frontend: Tailwind v4, shadcn/ui (Base UI), routing, design tokens from [BRAND.md](BRAND.md), fonts
       bundled locally.
 - [x] Test runners: `cargo test`, Vitest + Testing Library, WebdriverIO + `tauri-driver` with one smoke test.
 - [ ] CI workflows `ci.yml`, `e2e.yml`, `security.yml`, Dependabot ([CI-CD.md](CI-CD.md)).
