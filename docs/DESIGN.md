@@ -46,7 +46,8 @@ With `prefers-reduced-motion`, all pulses become static color changes.
 
 ## 4. Components (from shadcn/ui, restyled with brand tokens)
 
-Button (primary: `#ff6a1f` fill with deep-teal text in both themes; secondary: ink outline; ghost;
+Button (primary: `#ff6a1f` fill with deep-teal text in both themes, and on hover an inset 2 px deep-teal
+line, never a darker fill, because deep teal on a darker orange fails 4.5:1; secondary: ink outline; ghost;
 destructive: ink outline with an explicit label such as "Delete forever", never red), Kbd (shortcut hint),
 Card (only for an object you act on, such as a phrase; never a card inside a card), Tabs, Input (deep-teal
 1.5 px outline, so it passes 3:1), Textarea, Select, Slider (speech rate), Switch, Dialog (delete confirm),
