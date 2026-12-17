@@ -1,0 +1,46 @@
+# cargo-deny policy (docs/CI-CD.md#23-securityyml, docs/legal/README.md#1-license).
+# rewire is GPL-3.0-or-later: only licenses that can be combined with it are allowed.
+
+[graph]
+all-features = false
+
+[advisories]
+# Fail on RustSec vulnerabilities, and on unmaintained or unsound crates we depend on directly.
+unmaintained = "workspace"
+unsound = "workspace"
+yanked = "deny"
+ignore = []
+
+[licenses]
+confidence-threshold = 0.9
+# The allow list is the policy, not an inventory: entries no crate uses yet are fine.
+unused-allowed-license = "allow"
+allow = [
+  "MIT",
+  "MIT-0",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Zlib",
+  "MPL-2.0",
+  "Unicode-3.0",
+  "Unlicense",
+  "CC0-1.0",
+  "BSL-1.0",
+  "0BSD",
+]
+# Our own crates are GPL-3.0-or-later and never published (publish = false).
+[licenses.private]
+ignore = true
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

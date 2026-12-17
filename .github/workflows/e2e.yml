@@ -1,0 +1,43 @@
+# Build the app with the test-mode feature and run the WebdriverIO specs (docs/CI-CD.md#22-e2eyml).
+name: e2e
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  e2e:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/cache-cargo-install-action@v3
+        with:
+          tool: tauri-driver
+      - run: bun install --frozen-lockfile
+      - name: Install the msedgedriver that matches WebView2
+        shell: pwsh
+        run: ./scripts/ci/install-msedgedriver.ps1
+      - run: bun run e2e:build
+      - run: bun run e2e
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: e2e-screenshots
+          path: target/e2e/screenshots
+          if-no-files-found: ignore

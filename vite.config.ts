@@ -46,6 +46,10 @@ export default defineConfig(() => ({
       include: ["src/**/*.{ts,tsx}"],
       exclude: ["src/**/*.test.{ts,tsx}", "src/test/**", "src/bindings/**", "src/main.tsx", "src/vite-env.d.ts"],
       reportsDirectory: "coverage/frontend",
+      // Minimums from docs/TESTING.md#5-coverage; CI fails below them.
+      thresholds: {
+        "src/features/**": { lines: 70 },
+      },
     },
   },
 }));

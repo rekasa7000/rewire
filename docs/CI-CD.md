@@ -27,38 +27,47 @@ The workflow files are created in M0. This doc is their spec. If a workflow chan
 
 | Job | Steps |
 |---|---|
-| `frontend` (ubuntu) | `oven-sh/setup-bun` → `bun install --frozen-lockfile` → `bun run lint` (ESLint) → `bun run typecheck` (`tsc --noEmit`) → `bun run test --coverage` |
-| `rust-lint` (ubuntu) | `dtolnay/rust-toolchain@stable` with rustfmt and clippy → `cargo fmt --all --check` → `cargo clippy --workspace --all-targets -- -D warnings` |
-| `rust-test` (matrix: windows-latest, ubuntu-22.04) | Linux system deps for Tauri (`libwebkit2gtk-4.1-dev`, `libappindicator3-dev`, `librsvg2-dev`, `patchelf`, `libasound2-dev`) → `Swatinem/rust-cache` → restore the Whisper tiny model cache → `cargo llvm-cov --workspace --lcov` (Windows-only crates are skipped on Linux with `cfg`) → check coverage minimums → upload lcov |
+| `frontend` (ubuntu) | `oven-sh/setup-bun` (version from `packageManager` in `package.json`) → `bun install --frozen-lockfile` → `bun run lint` (ESLint) → `bun run typecheck` (`tsc --noEmit`) → `bun run test --coverage` (fails below the vitest thresholds) → upload the report |
+| `rust-lint` (ubuntu) | Linux system packages (clippy compiles the Tauri crate) → `dtolnay/rust-toolchain@stable` with rustfmt and clippy → `Swatinem/rust-cache` → `cargo fmt --all --check` → `cargo clippy --workspace --all-targets -- -D warnings` |
+| `rust-test` (matrix: windows-latest, ubuntu-22.04) | Linux system packages → toolchain with `llvm-tools-preview` → `Swatinem/rust-cache` → `cargo-llvm-cov` (`taiki-e/install-action`) → (M1: restore the Whisper tiny model cache) → `cargo llvm-cov --workspace --lcov` (Windows-only crates are skipped on Linux with `cfg`) → `bun scripts/ci/check-rust-coverage.ts lcov.info` (per-crate minimums) → upload lcov |
 | `bindings` (ubuntu) | `bun run check:bindings`: regenerates the ts-rs types (`cargo test --workspace export_bindings`) and fails if anything in `src/bindings` changed, new files included |
 
+Linux system packages come from the local action `.github/actions/linux-deps`: `libwebkit2gtk-4.1-dev`,
+`libayatana-appindicator3-dev` (tray), `librsvg2-dev`, `libxdo-dev`, `libssl-dev`, `libasound2-dev` (audio),
+`patchelf`. Jobs that compile the Tauri crate on Ubuntu use it.
+
 Whisper (`whisper-rs`) needs CMake and Clang. Both are preinstalled on GitHub's Windows and Ubuntu runners;
-the workflow prints their versions for debugging.
+from M1 the workflow prints their versions for debugging.
 
 ### 2.2 `e2e.yml`
 
 1. Windows runner, Rust + bun + caches.
-2. `cargo install tauri-driver --locked` (cached).
+2. `cargo install tauri-driver --locked`, cached by `taiki-e/cache-cargo-install-action`.
 3. Install the `msedgedriver` that matches the runner's WebView2 version (script:
-   `scripts/ci/install-msedgedriver.ps1`).
-4. `bun tauri build --debug --no-bundle --features test-mode`.
-5. `bun run e2e` (WebdriverIO, `REWIRE_TEST_MODE=1`, temp `REWIRE_DATA_DIR`).
-6. On failure: upload screenshots, the app log, and the WebDriver log.
+   `scripts/ci/install-msedgedriver.ps1`; it falls back to the Edge version if WebView2 is not registered).
+4. `bun run e2e:build` (`tauri build --debug --no-bundle --features test-mode`).
+5. `bun run e2e` (WebdriverIO, `REWIRE_TEST_MODE=1`, temp `REWIRE_DATA_DIR`). After each session the config
+   kills the `tauri-driver` process tree, so no app window is left behind.
+6. On failure: upload the screenshots from `target/e2e/screenshots` (one per failed test). The WebDriver log
+   is in the job log. The app log is added when the app writes one (M1).
 
 ### 2.3 `security.yml`
 
-- `cargo deny check`. `deny.toml` allows only licenses compatible with the chosen license
-  ([legal/README.md](legal/README.md#1-license)), for example MIT, Apache-2.0, BSD, ISC, Zlib,
-  MPL-2.0, Unicode-3.0, OFL-1.1 for fonts. It fails on unknown licenses and on RustSec advisories.
-- `bun audit` (fail on high and critical).
-- GitHub CodeQL for JavaScript/TypeScript and Actions (and Rust if the CodeQL Rust support is available on the
-  runner image).
+- `cargo deny check` with `deny.toml`. It allows only licenses compatible with the chosen license
+  ([legal/README.md](legal/README.md#1-license)): MIT, MIT-0, Apache-2.0 (also with the LLVM exception),
+  BSD-2-Clause, BSD-3-Clause, ISC, Zlib, MPL-2.0, Unicode-3.0, Unlicense, CC0-1.0, BSL-1.0, 0BSD. Our own
+  crates are skipped (`publish = false`). It fails on unknown licenses, unknown sources, RustSec advisories,
+  and yanked crates. Fonts are not crates; their OFL-1.1 is covered in THIRD-PARTY.md.
+- `bun scripts/ci/audit.ts`: reads `bun audit --json` and fails on high and critical advisories only (not every
+  bun version has a severity flag, and plain `bun audit` fails on any advisory). Lower ones are printed as
+  warnings.
+- GitHub CodeQL for JavaScript/TypeScript, Actions, and Rust (`build-mode: none`).
 - Also turn on: Dependabot alerts, secret scanning with push protection, and private vulnerability reporting
   (repo Settings).
 
 ### 2.4 Dependabot (`.github/dependabot.yml`)
 
-Weekly updates for `cargo` (root workspace), `bun`/`npm` (root), and `github-actions`. Group minor and patch
+Weekly updates for `cargo` (root workspace), `bun` (root), and `github-actions`. Group minor and patch
 updates into one PR per ecosystem. Majors come as separate PRs.
 
 ## 3. Releases
@@ -110,6 +119,9 @@ the GitHub secret, and never commit it.
 
 `bun run check` runs the same fast checks as CI: lint, type check, `cargo fmt --check`, `cargo clippy`, unit
 tests. It is optionally wired as a `lefthook` pre-push hook.
+
+The bun version is pinned in `package.json` (`packageManager`), and CI installs that version. When you
+upgrade bun locally, update the field in the same PR.
 
 | Script | Runs |
 |---|---|

@@ -77,6 +77,8 @@ numbers are the M1 exit criteria too.
 ## 5. Coverage
 
 Measured with `cargo llvm-cov` (Rust) and `vitest --coverage` (v8). Reports are uploaded as CI artifacts.
+The Rust minimums are checked per crate by `scripts/ci/check-rust-coverage.ts`; a crate with no code yet is
+reported, not failed. The frontend minimum is a vitest threshold in `vite.config.ts`.
 
 | Area | Minimum (CI fails below) |
 |---|---|

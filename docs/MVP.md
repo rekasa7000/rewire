@@ -119,7 +119,7 @@ pre-release.
 - [x] Frontend: Tailwind v4, shadcn/ui (Base UI), routing, design tokens from [BRAND.md](BRAND.md), fonts
       bundled locally.
 - [x] Test runners: `cargo test`, Vitest + Testing Library, WebdriverIO + `tauri-driver` with one smoke test.
-- [ ] CI workflows `ci.yml`, `e2e.yml`, `security.yml`, Dependabot ([CI-CD.md](CI-CD.md)).
+- [x] CI workflows `ci.yml`, `e2e.yml`, `security.yml`, Dependabot ([CI-CD.md](CI-CD.md)).
 - [x] Strict CSP and minimal Tauri capabilities.
 - [x] `ts-rs` type generation and a CI check that the generated types are up to date.
 - [x] Placeholder app icon generated from the brand mark.

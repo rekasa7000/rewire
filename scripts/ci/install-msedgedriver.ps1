@@ -25,6 +25,17 @@ foreach ($root in @(
   $item = Get-ItemProperty -Path $root -Name pv -ErrorAction SilentlyContinue
   if ($item -and $item.pv -and $item.pv -ne '0.0.0.0') { $version = $item.pv; break }
 }
+if (-not $version) {
+  # Some images register only Edge. The Evergreen WebView2 runtime tracks the Edge stable version.
+  $edgeKey = '{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}'
+  foreach ($root in @(
+      "HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\$edgeKey",
+      "HKLM:\SOFTWARE\Microsoft\EdgeUpdate\Clients\$edgeKey"
+    )) {
+    $item = Get-ItemProperty -Path $root -Name pv -ErrorAction SilentlyContinue
+    if ($item -and $item.pv) { $version = $item.pv; Write-Warning "WebView2 key not found; using the Edge version $version"; break }
+  }
+}
 if (-not $version) { throw 'WebView2 runtime not found. Install it from https://developer.microsoft.com/microsoft-edge/webview2/' }
 
 New-Item -ItemType Directory -Force -Path $Destination | Out-Null

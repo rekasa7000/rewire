@@ -33,7 +33,7 @@ Root files: [README](../README.md), [AGENTS.md](../AGENTS.md) (rules for AI codi
 | Scaffold (Tauri v2 + React/TS + bun) | Done, runs on Windows 11 |
 | License | **GPL-3.0-or-later** + paid signed installer (decided 2026-12-08, [ADR-007](DECISIONS.md)) |
 | Trademark check for "rewire" | **Not done.** See [legal/README.md](legal/README.md#2-trademark-check-for-rewire) |
-| M0 (foundations) | In progress: only the CI workflows are left |
+| M0 (foundations) | All items done locally. The CI workflows have not run on GitHub yet (not pushed) |
 
 ## Words we use
 
