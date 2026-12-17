@@ -15,6 +15,7 @@
     "jsx": "react-jsx",
     /* Browser code only: no Node or Mocha globals from other @types packages */
     "types": ["vite/client"],
+    "paths": { "@/*": ["./src/*"] },
 
     /* Linting */
     "strict": true,

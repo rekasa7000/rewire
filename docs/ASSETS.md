@@ -251,11 +251,14 @@ A wide banner on a plain solid deep teal #013230 background. On the left, a sing
 
 | File | Source | License |
 |---|---|---|
-| `src/assets/fonts/Anton-Regular.woff2` | Google Fonts / the official repo | SIL OFL 1.1 |
-| `src/assets/fonts/Archivo-*.woff2` (400, 500, 600) | Google Fonts / the official repo | SIL OFL 1.1 |
-| `src/assets/fonts/CourierPrime-*.woff2` (400, 700) | Google Fonts / the official repo | SIL OFL 1.1 |
+| `src/assets/fonts/Anton-400-<subset>.woff2` | Google Fonts, via Fontsource 5.3.1 (`@fontsource/anton`) | SIL OFL 1.1 |
+| `src/assets/fonts/Archivo-<weight>-<subset>.woff2` (400, 500, 600) | Google Fonts, via Fontsource 5.3.1 (`@fontsource/archivo`) | SIL OFL 1.1 |
+| `src/assets/fonts/CourierPrime-<weight>-<subset>.woff2` (400, 700) | Google Fonts, via Fontsource 5.3.1 (`@fontsource/courier-prime`) | SIL OFL 1.1 |
 
-Keep the OFL license text next to the fonts and list it in third-party notices.
+`<subset>` is `latin` or `latin-ext` (Filipino and English need nothing else). The files are copied from the
+npm packages, not installed as dependencies. `src/styles/fonts.css` holds the `@font-face` rules, with the
+Fontsource unicode ranges. `src/assets/fonts/OFL.txt` has the license text with all three copyright lines;
+it is also listed in third-party notices.
 
 ## 8. Checklist by milestone
 

@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "./fonts.css";
+@import "./tokens.css";
+
+/* Tailwind theme from the house tokens. The default palette, fonts, and type scale are cleared, so only
+   house colors and typefaces exist as utilities (docs/BRAND.md, docs/DESIGN.md). */
+@theme inline {
+  --color-*: initial;
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
+  --color-on-accent: var(--on-accent);
+  --color-listen: var(--listen);
+  --color-signal: var(--signal);
+
+  /* Names that shadcn/ui components use. shadcn's `accent` (a hover tint) is deliberately not mapped:
+     here `accent` is copper. Restyle added components with `surface` for hover. */
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--accent-fill);
+  --color-primary-foreground: var(--on-accent);
+  --color-secondary: var(--surface);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--surface);
+  --color-muted-foreground: var(--ink-muted);
+  --color-border: var(--line);
+  --color-input: var(--line-strong);
+  --color-ring: var(--ink);
+  --color-destructive: var(--ink);
+
+  /* Three typefaces, no fourth: Archivo for UI and body, Anton for display (24 px and up),
+     Courier Prime for the timer, live numbers, labels, and key hints. */
+  --font-*: initial;
+  --font-sans: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Anton", "Arial Narrow", "Segoe UI", sans-serif;
+  --font-mono: "Courier Prime", "Courier New", ui-monospace, monospace;
+
+  /* Type scale (px): 12 / 14 / 16 (body) / 20 / 28 / 40 / 72 (the big timer). */
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.75rem;
+  --text-xl--line-height: 1.25;
+  --text-2xl: 2.5rem;
+  --text-2xl--line-height: 1.15;
+  --text-timer: 4.5rem;
+  --text-timer--line-height: 1;
+
+  /* Hard offset shadow, front screens only (docs/DESIGN.md#8-surfaces). */
+  --shadow-*: initial;
+  --shadow-hard: 4px 4px 0 0 var(--shadow);
+
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    /* A desktop app: text is selectable only where it is useful (transcripts, phrases). Opt in with select-text. */
+    user-select: none;
+  }
+
+  /* Focus is ink, 2 px, offset 2 px, so it never spends the orange (docs/DESIGN.md#5-accessibility). */
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+
+  /* With reduced motion, pulses and fades become instant changes (docs/DESIGN.md#3-drill-states-visual-spec). */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

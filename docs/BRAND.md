@@ -72,7 +72,8 @@ Windows theme.
 | `--ink-muted` | soft ink `#2f5552` | soft sage `#b9c7bb` | Secondary text |
 | `--line` | `#dccfb9` | `#0f4d49` | Hairlines between rows (decoration only, not a control edge) |
 | `--line-strong` | deep teal `#013230` | soft sage `#b9c7bb` | Input outlines, the rule that opens a back |
-| `--accent` (copper) | `#e8540f` for large marks; `#ff6a1f` for button fills | `#ff6a1f` | The one orange thing per view: timer, waveform, or primary button |
+| `--accent` (copper) | `#e8540f`, large marks only | `#ff6a1f` | The one orange thing per view: timer or waveform |
+| `--accent-fill` | `#ff6a1f` | `#ff6a1f` | Primary button fill (the one orange thing on screens with one) |
 | `--on-accent` | deep teal `#013230` | deep teal `#013230` | Text on orange |
 | `--listen` (verdigris) | deep teal `#013230` | soft sage `#b9c7bb` | Listening pulse, Filipino-slip underline, idle tray icon |
 | `--signal` | `#1f7a55` | `#9be0b5` | Good deltas, on large figures only |

@@ -1,0 +1,39 @@
+/* Design tokens: the rekasa7000 house palette, exactly (docs/BRAND.md#5-color). Do not add a hue.
+   Light is cream paper with teal ink; dark (the signature look) is teal ground with cream ink.
+   The app follows the Windows theme through prefers-color-scheme. */
+
+:root {
+  color-scheme: light dark;
+
+  --paper: #f3ebdd;
+  --surface: #fbf6ec;
+  --ink: #013230;
+  --ink-muted: #2f5552;
+  --line: #dccfb9;
+  --line-strong: #013230;
+  /* Copper. In light theme #e8540f is for large marks only (3.11:1 on cream, never text). */
+  --accent: #e8540f;
+  /* Button fills in both themes: deep teal text on it is 4.89:1. */
+  --accent-fill: #ff6a1f;
+  --on-accent: #013230;
+  --listen: #013230;
+  /* Good deltas, on large figures only. */
+  --signal: #1f7a55;
+  /* Hard offset shadow, front screens only. */
+  --shadow: #013230;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #013230;
+    --surface: #06403d;
+    --ink: #f3ebdd;
+    --ink-muted: #b9c7bb;
+    --line: #0f4d49;
+    --line-strong: #b9c7bb;
+    --accent: #ff6a1f;
+    --listen: #b9c7bb;
+    --signal: #9be0b5;
+    --shadow: #001513;
+  }
+}
