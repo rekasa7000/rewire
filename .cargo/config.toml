@@ -1,0 +1,4 @@
+[env]
+# ts-rs writes the TypeScript types for the IPC contract here when `cargo test` runs. Generated files are
+# committed and never edited by hand; CI fails if they are out of date (docs/CI-CD.md#21-ciyml-jobs).
+TS_RS_EXPORT_DIR = { value = "src/bindings", relative = true }
